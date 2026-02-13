@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Carta Para Ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.screen{
+    display:none;
+    width:90%;
+    max-width:400px;
+    text-align:center;
+    position:relative;
+}
+
+.active{
+    display:block;
+    animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff4b6e;
+    color:white;
+    font-size:16px;
+    margin-top:20px;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+/* SOBRE */
+.envelope{
+    position:relative;
+    width:250px;
+    height:160px;
+    background:#ff6f91;
+    margin:auto;
+    border-radius:5px;
+}
+
+.flap{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:125px solid transparent;
+    border-right:125px solid transparent;
+    border-bottom:80px solid #ff4b6e;
+    top:-80px;
+    transition:1s;
+    transform-origin:top;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* Carta */
+.letter{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Botón No */
+#noBtn{
+    position:absolute;
+    background:#ccc;
+    color:black;
+}
+
+.hidden{
+    display:none;
+}
+
+.hearts{
+    position:fixed;
+    font-size:20px;
+    animation:float 3s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-200px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4b0d8fdf5e.mp3?filename=romantic-background-112191.mp3" type="audio/mp3">
+</audio>
+
+<!-- Pantalla 1 -->
+<div id="screen1" class="screen active">
+    <h2>Hola Dra. Reynoso 💌</h2>
+    <p>Soy su admirador secreto...</p>
+    <p>Estoy sumamente nervioso por mandarle esta carta 🥺</p>
+    <p>Pero para poder verla, píquele en comenzar...</p>
+    <button onclick="start()">Comenzar 💕</button>
+</div>
+
+<!-- Pantalla 2 SOBRE -->
+<div id="screen2" class="screen">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+    </div>
+    <button onclick="openLetter()">Abrir Carta 💖</button>
+</div>
+
+<!-- Pantalla 3 CARTA -->
+<div id="screen3" class="screen">
+    <div class="letter">
+        <h3>Para mi hermosa chinchulin ❤️</h3>
+        <p>
+        No sé cómo explicarlo sin sonrojarme un poco…<br><br>
+        Eres exageradamente hermosa ✨<br>
+        Sí… incluso cuando estás poquito enojonsita 😘<br><br>
+        Me encantas en todas tus versiones:<br>
+        La doctora profesional 👩🏻‍⚕️<br>
+        La mujer fuerte 💪<br>
+        Y la traviesa que hace que se me pare… el corazón 🥵<br><br>
+        Te amo muchísimo, más de lo que estas palabras pueden contener.<br>
+        Y quería que lo supieras de una forma diferente… 💖
+        </p>
+        <p><strong>Att: Rene Medina</strong></p>
+    </div>
+    <button onclick="nextScreen(4)">Siguiente 💌</button>
+</div>
+
+<!-- Pantalla 4 PREGUNTA -->
+<div id="screen4" class="screen">
+    <h2>Pregunta importante ❤️</h2>
+    <p>¿Quieres ser mi San Valentín?</p>
+    <button onclick="accepted()">Sí 💕</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+    <p id="finalMessage" class="hidden">Sabía que dirías que sí 💖✨</p>
+</div>
+
+<script>
+function start(){
+    const music=document.getElementById("music");
+    music.volume=0.6;
+    music.play().catch(()=>{});
+    nextScreen(2);
+}
+
+function nextScreen(num){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('screen'+num).classList.add('active');
+}
+
+function openLetter(){
+    document.getElementById("envelope").classList.add("open");
+    setTimeout(()=>nextScreen(3),1000);
+}
+
+function moveButton(){
+    const btn=document.getElementById("noBtn");
+    const parent=document.getElementById("screen4");
+    const rect=parent.getBoundingClientRect();
+
+    const maxX=rect.width-btn.offsetWidth;
+    const maxY=rect.height-btn.offsetHeight;
+
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
+
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+
+    // Vibración visual
+    btn.style.transform="translateX(5px)";
+    setTimeout(()=>btn.style.transform="translateX(-5px)",50);
+    setTimeout(()=>btn.style.transform="translateX(5px)",100);
+    setTimeout(()=>btn.style.transform="translateX(0px)",150);
+}
+
+document.addEventListener("touchstart",function(e){
+    if(e.target.id==="noBtn"){
+        moveButton();
+    }
+});
+
+function accepted(){
+    document.getElementById("finalMessage").classList.remove("hidden");
+
+    for(let i=0;i<35;i++){
+        let heart=document.createElement("div");
+        heart.className="hearts";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="0";
+        heart.style.animationDuration=(2+Math.random()*3)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
